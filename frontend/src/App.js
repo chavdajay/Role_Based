@@ -83,6 +83,8 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import Box from "@mui/material/Box";
 import { LanguageProvider } from "./context/LanguageContext";
 
+import BlogPage from "./pages/BlogPage";
+
 const defaultTheme = {
   primary: "#1976d2",
   secondary: "#90caf9",
@@ -136,6 +138,37 @@ export default function App() {
                         onMenuToggle={() => setSidebarOpen((s) => !s)}
                       />
                       <DashboardPage applyTheme={setSelectedTheme} />
+                    </Box>
+                  </Box>
+                </ProtectedRoute>
+              }
+            />
+
+            {/* BLOG ROUTE – ONLY ADD */}
+            <Route
+              path="/blogs"
+              element={
+                <ProtectedRoute>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      minHeight: "100vh",
+                    }}
+                  >
+                    <Sidebar
+                      open={sidebarOpen}
+                      onToggle={() => setSidebarOpen((s) => !s)}
+                    />
+
+                    <Box sx={{ flex: 1 }}>
+                      <Header
+                        mode={mode}
+                        onModeChange={(m) => setMode(m)}
+                        onMenuToggle={() => setSidebarOpen((s) => !s)}
+                      />
+
+                      {/* BLOG PAGE */}
+                      <BlogPage />
                     </Box>
                   </Box>
                 </ProtectedRoute>

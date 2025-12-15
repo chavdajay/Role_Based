@@ -5,7 +5,7 @@ const { handleSuccess, handleError } = require("../utils/responseHandler");
 
 exports.signUp = async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+    const { name, email, password, role } = req.body;
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!name || !email || !password) {
@@ -23,7 +23,12 @@ exports.signUp = async (req, res) => {
 
     const hashPassword = await bcrypt.hash(password, 10);
 
-    const newUser = new User({ name, email, password: hashPassword });
+    const newUser = new User({
+      name,
+      email,
+      password: hashPassword,
+      role: role || "user",
+    });
     await newUser.save();
     return handleSuccess(res, "register Successfully.", newUser);
   } catch (err) {
@@ -55,7 +60,11 @@ exports.signIn = async (req, res) => {
     }
 
     const token = jwt.sign(
-      { email: existingUser.email, _id: existingUser._id },
+      {
+        email: existingUser.email,
+        _id: existingUser._id,
+        role: existingUser.role,
+      },
       process.env.JWT_SECRET,
       { expiresIn: "24h" }
     );
@@ -63,6 +72,7 @@ exports.signIn = async (req, res) => {
     return handleSuccess(res, "Login Successfully.", {
       token,
       email: existingUser.email,
+      role: existingUser.role,
     });
   } catch (err) {
     return handleError(res, "Internal Server error", 500);

@@ -19,7 +19,7 @@ const Login = () => {
     const { email, password } = loginInfo;
 
     if (!email || !password) {
-      return handleError("all field required..");
+      return handleError("All fields are required");
     }
 
     try {
@@ -28,18 +28,21 @@ const Login = () => {
         loginInfo
       );
 
-      const { success, message } = response.data;
-      const jwtToken = response.data.token;
+      const { success, message, data } = response.data;
 
       if (success) {
         handleSuccess(message);
-        localStorage.setItem("token", jwtToken);
+
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("role", data.role);
+        localStorage.setItem("email", data.email);
+
         setTimeout(() => navigate("/dashboard"), 2000);
       } else {
         handleError(message);
       }
     } catch (err) {
-      return handleError("error using loign..");
+      handleError(err.response?.data?.message || "Login failed");
     }
   };
 

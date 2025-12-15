@@ -7,6 +7,7 @@ import List from "@mui/material/List";
 import ListItem from "@mui/material/ListItem";
 import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
+import ListItemButton from "@mui/material/ListItemButton";
 import HomeIcon from "@mui/icons-material/Home";
 import CategoryIcon from "@mui/icons-material/Category";
 import SettingsIcon from "@mui/icons-material/Settings";
@@ -15,11 +16,15 @@ import FeedbackIcon from "@mui/icons-material/Feedback";
 import ChevronLeft from "@mui/icons-material/ChevronLeft";
 import ChevronRight from "@mui/icons-material/ChevronRight";
 import { useLang } from "../context/LanguageContext"; // lagauge
+import { getRole, isAdmin } from "../utils/auth";
+import { useNavigate } from "react-router-dom";
 
 const drawerWidth = 240;
 
 export default function Sidebar({ open = true, onToggle = () => {} }) {
   const { t } = useLang(); // lagauge
+  const role = getRole();
+  const navigate = useNavigate();
 
   return (
     <Drawer
@@ -57,21 +62,36 @@ export default function Sidebar({ open = true, onToggle = () => {} }) {
       <Divider />
 
       <List>
-        <ListItem button>
-          <ListItemIcon>
-            <HomeIcon />
-          </ListItemIcon>
-          {/* // lagauge */}
-          {open && <ListItemText primary={t("home")} />}
+        <ListItem disablePadding>
+          <ListItemButton onClick={() => navigate("/dashboard")}>
+            <ListItemIcon>
+              <HomeIcon />
+            </ListItemIcon>
+            {/* // lagauge */}
+            {open && <ListItemText primary={t("home")} />}
+          </ListItemButton>
         </ListItem>
 
-        <ListItem button>
-          <ListItemIcon>
-            <CategoryIcon />
-          </ListItemIcon>
-          {/* // lagauge */}
-          {open && <ListItemText primary={t("categories")} />}
+        <ListItem disablePadding>
+          <ListItemButton onClick={() => navigate("/dashboard")}>
+            <ListItemIcon>
+              <CategoryIcon />
+            </ListItemIcon>
+            {/* // lagauge */}
+            {open && <ListItemText primary={t("categories")} />}
+          </ListItemButton>
         </ListItem>
+
+        {isAdmin() && (
+          <ListItem disablePadding>
+            <ListItemButton onClick={() => navigate("/blogs")}>
+              <ListItemIcon>
+                <CategoryIcon />
+              </ListItemIcon>
+              {open && <ListItemText primary="Blogs" />}
+            </ListItemButton>
+          </ListItem>
+        )}
       </List>
 
       <Box sx={{ flex: 1 }} />

@@ -3,6 +3,7 @@ const multer = require("multer");
 const router = express.Router();
 const blogController = require("../controllers/blogController");
 const { verifyToken } = require("../middleware/authMiddleware");
+const { isAdmin } = require("../middleware/roleMiddleware");
 
 // Image Storage Configuration
 const storage = multer.diskStorage({
@@ -14,8 +15,9 @@ const upload = multer({ storage });
 
 router.post(
   "/create",
-  upload.single("image"),
   verifyToken,
+  isAdmin,
+  upload.single("image"),
   blogController.createUser
 );
 
@@ -24,10 +26,11 @@ router.get("/get", blogController.fetchUsers);
 router.put(
   "/update/:id",
   verifyToken,
+  isAdmin,
   upload.single("image"),
   blogController.updateUsers
 );
 
-router.delete("/delete/:id", verifyToken, blogController.deleteUsers);
+router.delete("/delete/:id", verifyToken, isAdmin, blogController.deleteUsers);
 
 module.exports = router;
